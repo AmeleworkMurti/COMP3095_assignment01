@@ -23,13 +23,8 @@ public class GoalService {
 
     private final String RESOURCE_SERVICE_URL = "http://wellness-resource-service:8081/api/resources"; // wellness-resource-service base URL
 
-    // Step 2: Add RestTemplate bean (can also go in a separate config class)
-    @Bean
-    public RestTemplate restTemplate() {
-        return new RestTemplate();
-    }
 
-    // Step 3: Method to fetch resources for a goal category
+    //  Method to fetch resources for a goal category
     public List<ResourceDTO> getResourcesForGoalCategory(String category) {
         String url = RESOURCE_SERVICE_URL + "/category/" + category; // assuming wellness-resource-service has this endpoint
         ResourceDTO[] resources = restTemplate.getForObject(url, ResourceDTO[].class);
