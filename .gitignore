@@ -1,0 +1,13 @@
+# Ignore build and IDE files
+/out/
+/build/
+/target/
+.idea/
+/*.iml
+
+# Logs
+*.log
+
+# OS-specific
+.DS_Store
+Thumbs.db
