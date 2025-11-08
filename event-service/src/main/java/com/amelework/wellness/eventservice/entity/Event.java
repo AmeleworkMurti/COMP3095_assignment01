@@ -18,6 +18,8 @@ public class Event {
     private LocalDate date;
     private String location;
     private int capacity;
+    private String category;
+
 
     @ElementCollection
     private Set<String> registeredStudents = new HashSet<>();
@@ -25,12 +27,13 @@ public class Event {
     public Event() {
     }
 
-    public Event(String title, String description, LocalDate date, String location, int capacity) {
+    public Event(String title, String description, LocalDate date, String location, int capacity, String category) {
         this.title = title;
         this.description = description;
         this.date = date;
         this.location = location;
         this.capacity = capacity;
+        this.category = category;
     }
 
     // Getters and Setters
@@ -66,7 +69,13 @@ public class Event {
     public void setDate(LocalDate date) {
         this.date = date;
     }
+    public String getCategory() {
+        return category;
+    }
 
+    public void setCategory(String category) {
+        this.category = category;
+    }
     public String getLocation() {
         return location;
     }

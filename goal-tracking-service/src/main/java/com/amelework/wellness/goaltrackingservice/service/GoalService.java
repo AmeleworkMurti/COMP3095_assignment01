@@ -21,12 +21,12 @@ public class GoalService {
     @Autowired
     private RestTemplate restTemplate;
 
-    private final String RESOURCE_SERVICE_URL = "http://wellness-resource-service:8081/api/resources"; // wellness-resource-service base URL
+    private final String RESOURCE_SERVICE_URL = "http://wellness-resource-service:8081/resources"; // wellness-resource-service base URL
 
 
     //  Method to fetch resources for a goal category
     public List<ResourceDTO> getResourcesForGoalCategory(String category) {
-        String url = RESOURCE_SERVICE_URL + "/category/" + category; // assuming wellness-resource-service has this endpoint
+        String url = RESOURCE_SERVICE_URL + "?category=" + category; // assuming wellness-resource-service has this endpoint
         ResourceDTO[] resources = restTemplate.getForObject(url, ResourceDTO[].class);
         return Arrays.asList(resources);
     }

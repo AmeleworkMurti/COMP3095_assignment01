@@ -46,30 +46,31 @@ public class GoalController {
         return ResponseEntity.ok(updatedGoal);
     }
 
-    // Delete a goal
-    @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteGoal(@PathVariable String id) {
-        goalService.deleteGoal(id);
-        return ResponseEntity.noContent().build();
-    }
-
-    // Get suggested resources for a goal
-    @GetMapping("/{id}/resources")
-    public ResponseEntity<List<ResourceDTO>> getResourcesForGoal(@PathVariable String id) {
+    @PatchMapping("/{id}/complete")
+    public ResponseEntity<Goal> markGoalAsComplete(@PathVariable String id) {
         Optional<Goal> goalOpt = goalService.getGoalById(id);
-        if (goalOpt.isEmpty()) {
+        if (goalOpt.isPresent()) {
+            Goal goal = goalOpt.get();
+            goal.setStatus("completed");
+            goalService.updateGoal(goal);
+            return ResponseEntity.ok(goal);
+        } else {
             return ResponseEntity.notFound().build();
         }
-
-        String category = goalOpt.get().getCategory(); // assuming Goal has a category field
-        List<ResourceDTO> resources = goalService.getResourcesForGoalCategory(category);
-        return ResponseEntity.ok(resources);
     }
+        // Delete a goal
+        @DeleteMapping("/{id}")
+        public ResponseEntity<Void> deleteGoal (@PathVariable String id){
+            goalService.deleteGoal(id);
+            return ResponseEntity.noContent().build();
+        }
 
-
-
-
-
-
+        // Get suggested resources for a goal
+        @GetMapping("/resources")
+        public ResponseEntity<List<ResourceDTO>> getResourcesByCategory(@RequestParam String category) {
+            // this will directly use the category from query parameter
+            List<ResourceDTO> resources = goalService.getResourcesForGoalCategory(category);
+            return ResponseEntity.ok(resources);
+        }
 }
 

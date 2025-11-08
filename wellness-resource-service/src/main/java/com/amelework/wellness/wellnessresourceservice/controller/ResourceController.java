@@ -22,12 +22,9 @@ public class ResourceController {
 
     // --- GET /resources ---
     @GetMapping
-    public List<Resource> getAllResources(@RequestParam(required = false) String category,
-                                          @RequestParam(required = false) String keyword) {
-        if (category != null) {
+    public List<Resource> getResources(@RequestParam(required = false) String category) {
+        if (category != null && !category.isEmpty()) {
             return service.getResourcesByCategory(category);
-        } else if (keyword != null) {
-            return service.searchResources(keyword);
         } else {
             return service.getAllResources();
         }
@@ -68,10 +65,6 @@ public class ResourceController {
                     return response;
                 })
                 .orElse(ResponseEntity.notFound().build());
-    }
-    @GetMapping("/category/{category}")
-    public List<Resource> getResourcesByCategoryPath(@PathVariable String category) {
-        return service.getResourcesByCategory(category);
     }
 
 }

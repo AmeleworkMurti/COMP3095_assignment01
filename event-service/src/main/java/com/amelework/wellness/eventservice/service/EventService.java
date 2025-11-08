@@ -7,18 +7,24 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
 
+import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
 @Service
 public class EventService {
 
-    @Autowired
-    private RestTemplate restTemplate;
+    private final EventRepository eventRepository;
+    private final RestTemplate restTemplate;
 
     private final String RESOURCE_SERVICE_URL = "http://wellness-resource-service:8081/api/resources?category=";
 
-    private EventRepository eventRepository;
+    // Constructor injection
+    public EventService(EventRepository eventRepository, RestTemplate restTemplate) {
+        this.eventRepository = eventRepository;
+        this.restTemplate = restTemplate;
+    }
 
     public List<Event> getAllEvents() {
         return eventRepository.findAll();
@@ -26,6 +32,10 @@ public class EventService {
 
     public Optional<Event> getEventById(Long id) {
         return eventRepository.findById(id);
+    }
+
+    public List<Event> getEventsByDate(LocalDate date) {
+        return eventRepository.findByDate(date);
     }
 
     public Event createEvent(Event event) {
@@ -46,15 +56,22 @@ public class EventService {
                 .orElse(null);
     }
 
+    public Event registerStudent(Long id, String studentName) {
+        return eventRepository.findById(id)
+                .map(event -> {
+                    event.getRegisteredStudents().add(studentName);
+                    return eventRepository.save(event);
+                })
+                .orElse(null);
+    }
+
+
     public void deleteEvent(Long id) {
         eventRepository.deleteById(id);
     }
 
     public ResourceDTO[] getResourcesForCategory(String category) {
-        String url = RESOURCE_SERVICE_URL + category;
+        String url = "http://wellness-resource-service:8081/resources?category=" + category;
         return restTemplate.getForObject(url, ResourceDTO[].class);
     }
-
-
-
 }
